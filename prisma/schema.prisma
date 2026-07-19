@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  priority    String   @default("medium")
+  status      String   @default("inbox")
+  dueDate     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  goalId      Int?
+  goal        Goal?    @relation(fields: [goalId], references: [id])
+}
+
+model Goal {
+  id          Int         @id @default(autoincrement())
+  title       String
+  description String?
+  category    String?
+  progress    Int         @default(0)
+  status      String      @default("active")
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  tasks       Task[]
+  categories  Category[]
+}
+
+model Category {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  goals Goal[]
+}
+
+model Note {
+  id            Int            @id @default(autoincrement())
+  title         String
+  content       String?
+  tags          String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  answers       NoteAnswer[]
+  categories    NoteCategory[]
+  relationsFrom NoteRelation[] @relation("note_from")
+  relationsTo   NoteRelation[] @relation("note_to")
+}
+
+model NoteCategory {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  notes Note[]
+}
+
+model Question {
+  id        Int           @id @default(autoincrement())
+  text      String
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  answers   NoteAnswer[]
+}
+
+model NoteAnswer {
+  id         Int      @id @default(autoincrement())
+  noteId     Int
+  questionId Int
+  answer     String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  note       Note     @relation(fields: [noteId], references: [id])
+  question   Question @relation(fields: [questionId], references: [id])
+}
+
+model TaskKeyword {
+  id      Int    @id @default(autoincrement())
+  keyword String @unique
+  text    String
+}
+
+model NoteRelation {
+  id         Int      @id @default(autoincrement())
+  noteFromId Int
+  noteToId   Int
+  comment    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  noteFrom   Note     @relation("note_from", fields: [noteFromId], references: [id], onDelete: Cascade)
+  noteTo     Note     @relation("note_to", fields: [noteToId], references: [id], onDelete: Cascade)
+}

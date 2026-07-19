@@ -1,0 +1,11 @@
+-- CreateTable
+CREATE TABLE "NoteRelation" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "noteFromId" INTEGER NOT NULL,
+    "noteToId" INTEGER NOT NULL,
+    "comment" TEXT NOT NULL,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" DATETIME NOT NULL,
+    CONSTRAINT "NoteRelation_noteFromId_fkey" FOREIGN KEY ("noteFromId") REFERENCES "Note" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "NoteRelation_noteToId_fkey" FOREIGN KEY ("noteToId") REFERENCES "Note" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
