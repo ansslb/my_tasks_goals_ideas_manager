@@ -3,64 +3,53 @@
 A local My assistant personal dashboard built with Next.js, Prisma, and SQLite.
 
 ## Getting Started
-
-### Development
+# Install on Ubuntu
 
 ```bash
-npm run dev
-```
+# 1. System build tools (safe, official Ubuntu repos)
+sudo apt-get update
+sudo apt-get install -y build-essential python3
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+# 2. Node.js via nvm (if not already installed)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.0/install.sh | bash
+# reload shell, then:
+nvm install 22
+nvm use 22
 
-### Production (PM2)
-
-Install PM2 globally first if you don't have it:
-```bash
+# 3. PM2 (goes in ~/.nvm, no sudo)
 npm install -g pm2
-```
 
-The app runs via PM2 as a systemd service (`pm2-adm1.service`) started at boot.
+# 4. Clone and install project dependencies
+cd /path/to/project
+npm install
 
-```bash
-npm run build                              # build Next.js
-pm2 restart my-assistant-app                # restart the PM2 process
-```
+# 5. Generate Prisma client
+npx prisma generate
 
-To start from scratch with PM2:
-
-```bash
+# 6. Build
 npm run build
-pm2 start npm --name "my-assistant-app" -- run start
-pm2 save                                   # save so pm2 resurrect restores it
+
+# 7. Start with PM2
+pm2 start npm --name notion-like-app -- run start
+
+# 8. (Optional) PM2 auto-start on boot
+sudo env PATH=$PATH:/usr/bin pm2 startup systemd -u $USER --hp /home/$USER
+pm2 save
 ```
 
-## Pages
+## After code changes
 
-| Page      | URL                        | Description                  |
-|-----------|----------------------------|------------------------------|
-| Dashboard | http://localhost:3000/      | Overview: stats, today tasks |
-| Tasks     | http://localhost:3000/tasks | Task management              |
-| Goals     | http://localhost:3000/goals | Goal tracking with progress  |
-| Notes     | http://localhost:3000/notes | Markdown notes with tags     |
-
-## Tech Stack
-
-- **Framework**: Next.js 16 (React 19)
-- **Database**: SQLite via Prisma ORM
-- **Styling**: Tailwind CSS
-
-## Project Structure
-
-```
-src/
-├── app/          # Pages (server + client components)
-├── components/   # Shared UI components
-├── lib/          # Server actions, Prisma client
-└── generated/    # Auto-generated Prisma client
-prisma/
-└── schema.prisma # Data models
+```bash
+npm run build && pm2 restart notion-like-app
 ```
 
-## Learn More
+## Prerequisites check
+
+| What | Check command |
+|------|--------------|
+| Node | `node --version` (needs ≥ 18.17) |
+| npm | `npm --version` |
+| Build tools | `gcc --version` |
+| PM2 | `pm2 --version` |
 
 See [DOCUMENTATION.md](./DOCUMENTATION.md) for detailed functional docs.
