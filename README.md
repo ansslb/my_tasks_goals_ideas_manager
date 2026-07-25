@@ -52,4 +52,9 @@ npm run build && pm2 restart notion-like-app
 | Build tools | `gcc --version` |
 | PM2 | `pm2 --version` |
 
+## Screenshots
+
+![Dashboard](img1.png)
+![Tasks](img2.png)
+
 See [DOCUMENTATION.md](./DOCUMENTATION.md) for detailed functional docs.
