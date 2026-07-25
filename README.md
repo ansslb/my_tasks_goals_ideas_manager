@@ -1,3 +1,6 @@
+![Dashboard](img1.png)
+![Tasks](img2.png)
+
 # Personal Dashboard
 
 A local My assistant personal dashboard built with Next.js, Prisma, and SQLite.
@@ -51,10 +54,5 @@ npm run build && pm2 restart notion-like-app
 | npm | `npm --version` |
 | Build tools | `gcc --version` |
 | PM2 | `pm2 --version` |
-
-## Screenshots
-
-![Dashboard](img1.png)
-![Tasks](img2.png)
 
 See [DOCUMENTATION.md](./DOCUMENTATION.md) for detailed functional docs.
